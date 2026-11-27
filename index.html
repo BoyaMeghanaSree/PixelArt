@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Pixel Art Studio</h1>
+    <p>Create beautiful pixel art, one square at a time!</p>
+</header>
+
+<main class="app">
+
+    <section class="panel">
+        <h2>Canvas Settings</h2>
+
+        <div class="settings-row">
+            <label>
+                Columns
+                <input type="number" id="columns" min="1" max="100" value="20">
+            </label>
+
+            <label>
+                Rows
+                <input type="number" id="rows" min="1" max="100" value="20">
+            </label>
+
+            <button id="createCanvas">Create Canvas</button>
+        </div>
+
+        <p id="canvasInfo">Canvas: 10 cm × 10 cm</p>
+        <small>Each grid square represents 0.5 cm × 0.5 cm.</small>
+    </section>
+
+    <section class="panel">
+        <h2>Choose an Image to Colour</h2>
+
+        <div class="template-buttons">
+            <button class="template-btn active" data-template="blank">Blank</button>
+            <button class="template-btn" data-template="heart">❤️ Heart</button>
+            <button class="template-btn" data-template="flower">🌸 Flower</button>
+            <button class="template-btn" data-template="butterfly">🦋 Butterfly</button>
+            <button class="template-btn" data-template="house">🏠 House</button>
+            <button class="template-btn" data-template="smiley">😊 Smiley</button>
+            <button class="template-btn" data-template="mushroom">🍄 Mushroom</button>
+            <button class="template-btn" data-template="fish">🐟 Fish</button>
+            <button class="template-btn" data-template="tree">🌳 Tree</button>
+        </div>
+
+        <p class="hint">Selecting a template loads a 16 × 16 outline that you can colour.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Drawing Tools</h2>
+
+        <div class="tool-buttons">
+            <button class="tool active" data-tool="pencil">✏️ Pencil</button>
+            <button class="tool" data-tool="eraser">🧽 Eraser</button>
+            <button class="tool" data-tool="fill">🪣 Fill Bucket</button>
+        </div>
+
+        <div class="color-section">
+            <label>
+                Choose Your Colour
+                <input type="color" id="colorPicker" value="#ff0000">
+            </label>
+        </div>
+
+        <h3>Colour Palette</h3>
+
+        <div class="palette">
+            <button class="swatch" data-color="#000000" style="background:#000000"></button>
+            <button class="swatch" data-color="#ffffff" style="background:#ffffff"></button>
+            <button class="swatch" data-color="#ff0000" style="background:#ff0000"></button>
+            <button class="swatch" data-color="#ff69b4" style="background:#ff69b4"></button>
+            <button class="swatch" data-color="#ff9900" style="background:#ff9900"></button>
+            <button class="swatch" data-color="#ffff00" style="background:#ffff00"></button>
+            <button class="swatch" data-color="#00aa00" style="background:#00aa00"></button>
+            <button class="swatch" data-color="#00aaff" style="background:#00aaff"></button>
+            <button class="swatch" data-color="#0000ff" style="background:#0000ff"></button>
+            <button class="swatch" data-color="#9900ff" style="background:#9900ff"></button>
+            <button class="swatch" data-color="#8b4513" style="background:#8b4513"></button>
+            <button class="swatch" data-color="#808080" style="background:#808080"></button>
+        </div>
+    </section>
+
+    <section class="panel workspace">
+        <div class="canvas-heading">
+            <div>
+                <h2>Your Drawing Canvas</h2>
+                <p class="hint">Use the numbers to identify each square.</p>
+            </div>
+            <span class="grid-size">0.5 cm per square</span>
+        </div>
+
+        <div class="canvas-container">
+            <div class="numbered-canvas">
+                <div class="corner-space"></div>
+                <div class="top-numbers" id="topNumbers"></div>
+
+                <div class="canvas-row">
+                    <div class="side-numbers" id="sideNumbers"></div>
+                    <canvas id="pixelCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel actions">
+        <button id="undoBtn">↶ Undo</button>
+        <button id="clearBtn" class="danger">Clear Canvas</button>
+        <button id="downloadBtn" class="success">⬇ Download PNG</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>Pixel Art Studio | Create • Colour • Imagine</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
